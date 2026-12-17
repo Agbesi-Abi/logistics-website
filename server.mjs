@@ -12,9 +12,13 @@ function create(
   date = Date.now(),
   stage = rider ? 1 : 0,
 ) {
-  const id = "SD-" + randomUUID().slice(0, 8).toUpperCase();
+  let id;
+  do {
+    id = "SD-" + randomUUID().slice(0, 8).toUpperCase();
+  } while (db.prepare("SELECT id FROM jobs WHERE id=?").get(id));
   const job = {
     id,
+    token: randomUUID(),
     pickup,
     drop,
     recipient,
@@ -67,11 +71,37 @@ if (!db.prepare("select id from jobs limit 1").get()) {
     }
   });
 }
+db.exec("CREATE TABLE IF NOT EXISTS paused(name TEXT PRIMARY KEY)");
+for (const row of db.prepare("SELECT body FROM jobs").all()) {
+  const j = JSON.parse(row.body);
+  if (!j.token) save.run(j.id, JSON.stringify({ ...j, token: randomUUID() }));
+}
+const available = (name) =>
+  riders.includes(name) &&
+  !db.prepare("SELECT name FROM paused WHERE name=?").get(name);
 const app = express();
 app.use(express.static("public"), express.json({ limit: "4kb" }));
+app.get("/track/:id/:token", (req, res) => {
+  const row = db.prepare("select body from jobs where id=?").get(req.params.id);
+  const j = row && JSON.parse(row.body);
+  if (!j || j.token !== req.params.token) return res.sendStatus(404);
+  res.set("Cache-Control", "no-store").json({ id: j.id, events: j.events });
+});
+app.put("/availability", (req, res) => {
+  const { name, paused } = req.body || {};
+  if (!riders.includes(name) || typeof paused !== "boolean")
+    return res.sendStatus(400);
+  db.prepare(
+    paused
+      ? "INSERT OR IGNORE INTO paused VALUES (?)"
+      : "DELETE FROM paused WHERE name=?",
+  ).run(name);
+  res.sendStatus(204);
+});
 app.get("/jobs", (_, res) =>
   res.json({
     riders,
+    paused: riders.filter((r) => !available(r)),
     jobs: db
       .prepare("select body from jobs")
       .all()
@@ -89,7 +119,7 @@ app.post("/jobs", (req, res) => {
     !Number.isFinite(j.fee) ||
     j.fee <= 0 ||
     j.fee > 10000 ||
-    !["", ...riders].includes(j.rider)
+    (j.rider !== "" && !available(j.rider))
   )
     return res.sendStatus(400);
   res.status(201).json(create(j));
@@ -101,7 +131,7 @@ app.patch("/jobs/:id", (req, res) => {
   if (req.body?.version !== job.events.length || job.events.length >= 4)
     return res.sendStatus(409);
   if (!job.rider) {
-    if (!riders.includes(req.body.rider)) return res.sendStatus(400);
+    if (!available(req.body.rider)) return res.sendStatus(400);
     job.rider = req.body.rider;
   }
   job.events.push(Date.now());

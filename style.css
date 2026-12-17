@@ -157,18 +157,18 @@ section i {
   float: right;
 }
 article:nth-child(2) i,
-.rider:nth-child(3) i {
+.person:nth-child(3) i {
   background: #eaf1ff;
   color: #3869cc;
 }
 article:nth-child(3) i,
-.rider:nth-child(4) i,
+.person:nth-child(4) i,
 .s3 {
   background: #def7ef;
   color: #107357;
 }
 article:nth-child(4) i,
-.rider:nth-child(5) i {
+.person:nth-child(5) i {
   background: #f2edff;
   color: #7855c6;
 }
@@ -421,5 +421,132 @@ p {
   }
   h2 {
     font-size: 16px;
+  }
+}
+.queue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 85% 160%, #5368ac, transparent 60%), #162543;
+  color: white;
+  padding: 24px 30px;
+  border-radius: 17px;
+  gap: 22px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.queue small {
+  color: #ffb499;
+}
+.queue h2 {
+  font-size: 24px;
+  margin: 5px 0;
+}
+.queue button {
+  font-size: 13px;
+  color: #dfe5ff;
+}
+.queue .take {
+  background: white;
+  color: #152344;
+  padding: 13px 18px;
+  border-radius: 10px;
+}
+.queue button:hover {
+  color: #ff784b;
+}
+.next {
+  display: grid;
+  gap: 7px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.next b {
+  font-size: 19px;
+}
+.next small {
+  color: #c0cae8;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.person .rider {
+  flex: 1;
+  min-width: min(250px, 100%);
+  flex-wrap: wrap;
+}
+.pause,
+.trackLink {
+  background: #f2f4fa;
+  padding: 10px 16px;
+  color: #20386d;
+  border-radius: 9px;
+}
+.trackLink,
+.milestone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+.trackLink {
+  justify-content: space-between;
+  font-weight: bold;
+}
+.tracker {
+  max-width: 480px;
+  margin: auto;
+  padding: 6vh 14px;
+}
+.tracker strong {
+  margin: 0 0 22px;
+}
+.tracker article {
+  border-top: 5px solid #f95222;
+  padding: 30px;
+}
+.milestone {
+  padding: 14px 0;
+  border-top: 1px solid #eee;
+  color: #67728b;
+}
+.milestone i {
+  background: #f4f6fa;
+  color: #67728b;
+}
+.reached {
+  color: #162543;
+}
+.reached i {
+  background: #def7ef;
+  color: #107357;
+}
+.milestone p,
+.tracker article > p:last-child {
+  font-size: 12px;
+}
+@media (max-width: 800px) {
+  .queue {
+    padding: 20px;
+    gap: 16px;
+  }
+  .person {
+    gap: 4px;
+  }
+  .pause {
+    margin-bottom: 10px;
+  }
+  .queue h2 {
+    font-size: 21px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  header .cta {
+    flex-shrink: 0;
   }
 }

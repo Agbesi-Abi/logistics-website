@@ -1,3 +1,4 @@
+import { Tracking, TrackingLink } from "./Tracking.jsx";
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -25,7 +26,7 @@ const initials = (n) =>
     .map((x) => x[0])
     .join("");
 function App() {
-  const [{ jobs, riders }, set] = state({ jobs: [], riders: [] }),
+  const [{ jobs, riders, paused = [] }, set] = state({ jobs: [], riders: [] }),
     [page, P] = state(0),
     [q, Q] = state(""),
     [filter, F] = state(""),
@@ -67,7 +68,7 @@ function App() {
         return E(
           r.status === 409
             ? "This delivery changed. Review its current status."
-            : "Check the details and enter different pickup and drop-off locations.",
+            : "Check rider availability and use different pickup and drop-off locations.",
         );
       }
       const updated = await r.json();
@@ -95,6 +96,33 @@ function App() {
     };
   });
   const active = jobs.filter((j) => [1, 2].includes(stage(j)));
+  const waiting = jobs
+    .filter((j) => !j.rider)
+    .sort((a, b) => a.events[0] - b.events[0]);
+  const free = riders
+    .filter((r) => !paused.includes(r))
+    .sort(
+      (a, b) =>
+        active.filter((j) => j.rider === a).length -
+        active.filter((j) => j.rider === b).length,
+    );
+  async function toggle(name) {
+    B(true);
+    E("");
+    try {
+      const r = await fetch("/availability", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, paused: !paused.includes(name) }),
+      });
+      if (!r.ok) throw Error();
+      await load();
+    } catch {
+      E("Could not change rider availability. Try again.");
+    } finally {
+      B(false);
+    }
+  }
   const done = jobs.filter((j) => stage(j) === 3);
   const close = () => {
     I("");
@@ -130,8 +158,8 @@ function App() {
       <main>
         <header>
           <div>
-            <small>OPERATIONS　 /　 GHANA</small>
-            <h1>{nav[page]}</h1>
+            <small>ACCRA HUB　 /　 GHANA</small>
+            <h1>{page ? nav[page] : "Dispatch overview"}</h1>
           </div>
           <button
             className="cta"
@@ -170,6 +198,38 @@ function App() {
             ))}
           </section>
         )}
+        {!page && (
+          <div className="queue">
+            <div>
+              <small>DISPATCH QUEUE</small>
+              <h2>
+                {waiting.length
+                  ? waiting.length + " awaiting assignment"
+                  : "All parcels assigned"}
+              </h2>
+              {waiting.length > 0 && (
+                <button onClick={() => go(1, "", "Pending")}>
+                  See pending deliveries <ArrowRight />
+                </button>
+              )}
+            </div>
+            {waiting.length > 0 && (
+              <div className="next">
+                <small>OLDEST REQUEST · {waiting[0].id}</small>
+                <b>
+                  {waiting[0].pickup} → {waiting[0].drop}
+                </b>
+              </div>
+            )}
+            <button
+              className="take"
+              onClick={() => (waiting.length ? I(waiting[0].id) : go(2))}
+            >
+              {waiting.length ? "Assign next" : "Manage riders"}{" "}
+              <ChevronRight />
+            </button>
+          </div>
+        )}
         {page !== 1 && (
           <div className={page ? "" : "split"}>
             {!page && (
@@ -201,15 +261,33 @@ function App() {
                 Rider workload <span>{active.length} active jobs</span>
               </h2>
               {riders.map((r, i) => (
-                <button className="rider" key={r} onClick={() => go(1, r)}>
-                  <i>{initials(r)}</i>
-                  {r}
-                  <span>
-                    {active.filter((j) => j.rider === r).length} active
-                  </span>
-                  <ChevronRight />
-                </button>
+                <div className="person" key={r}>
+                  <button className="rider" onClick={() => go(1, r)}>
+                    <i>{initials(r)}</i>
+                    {r}
+                    {paused.includes(r) && <small>Paused</small>}
+                    <span>
+                      {active.filter((j) => j.rider === r).length} active
+                    </span>
+                    <ChevronRight />
+                  </button>
+                  {page === 2 && (
+                    <button
+                      className="pause"
+                      disabled={busy}
+                      onClick={() => toggle(r)}
+                    >
+                      {paused.includes(r) ? "Resume" : "Pause"}
+                    </button>
+                  )}
+                </div>
               ))}
+              {page === 2 && (
+                <p>
+                  Pausing stops new assignments. Existing deliveries stay with
+                  the rider.
+                </p>
+              )}
             </article>
           </div>
         )}
@@ -279,6 +357,7 @@ function App() {
               <X />
             </button>
           </h2>
+          {job && <TrackingLink job={job} />}
           <form onSubmit={submit}>
             {job ? (
               <>
@@ -327,10 +406,16 @@ function App() {
                 Rider
                 <select name="rider" required={!!job}>
                   <option value="">
-                    {job ? "Choose rider" : "Assign later"}
+                    {!free.length
+                      ? "All riders paused"
+                      : job
+                        ? "Choose rider"
+                        : "Assign later"}
                   </option>
-                  {riders.map((r) => (
-                    <option key={r}>{r}</option>
+                  {free.map((r) => (
+                    <option key={r} value={r}>
+                      {r} · {active.filter((j) => j.rider === r).length} active
+                    </option>
                   ))}
                 </select>
               </label>
@@ -351,4 +436,10 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  new URLSearchParams(location.search).has("track") ? (
+    <Tracking stages={stages} />
+  ) : (
+    <App />
+  ),
+);

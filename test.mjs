@@ -27,6 +27,19 @@ test("Dispatch, prevent duplicates and retain history", async (t) => {
     send(base + "/" + job.id, { version, rider }, "PATCH");
   assert.equal((await update(1, "Unknown")).status, 400);
   const { riders } = await (await fetch(base)).json();
+  const availability = base.replace("/jobs", "/availability");
+  const track = base.replace("/jobs", "/track/") + job.id + "/";
+  assert.equal((await fetch(track + "invalid")).status, 404);
+  assert.equal(
+    (await send(availability, { name: riders[0], paused: true }, "PUT")).status,
+    204,
+  );
+  assert.equal((await update(1, riders[0])).status, 400);
+  assert.equal(
+    (await send(availability, { name: riders[0], paused: false }, "PUT"))
+      .status,
+    204,
+  );
   assert.equal((await update(1, riders[0])).status, 200);
   assert.equal((await update(1, riders[1])).status, 409);
   for (const n of [2, 3]) assert.equal((await update(n)).status, 200);
@@ -34,5 +47,9 @@ test("Dispatch, prevent duplicates and retain history", async (t) => {
   const { jobs } = await (await fetch(base)).json();
   const saved = jobs.find((j) => j.id === job.id);
   assert.equal(saved.events.length, 4);
+  assert.deepEqual(await (await fetch(track + job.token)).json(), {
+    id: job.id,
+    events: saved.events,
+  });
   assert.equal(saved.rider, riders[0]);
 });
