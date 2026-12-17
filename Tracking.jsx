@@ -8,7 +8,7 @@ export function Tracking({ stages }) {
     async function refresh() {
       try {
         const key = new URLSearchParams(location.search).get("track");
-        if (!/^SD-[A-F0-9]{8}\/[a-f0-9-]{36}$/.test(key)) throw Error();
+        if (!/^(?:PL|SD)-[A-F0-9]{8}\/[a-f0-9-]{36}$/.test(key)) throw Error();
         const r = await fetch("/track/" + key);
         if (!r.ok) throw Error();
         const j = await r.json();
@@ -35,7 +35,7 @@ export function Tracking({ stages }) {
         <i>
           <Box />
         </i>
-        SwiftDrop
+        ParcelLane
       </strong>
       <article>
         <small>PARCEL TRACKING　 /　 ACCRA</small>

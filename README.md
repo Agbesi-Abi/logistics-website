@@ -1,8 +1,8 @@
-# SwiftDrop
+# ParcelLane
 
 A Lajjertek dispatch prototype for a Greater Accra courier team. Search by parcel ID, review rider workloads, and follow each delivery from booking to handoff.
 
-![SwiftDrop dashboard with weekly pickup requests and rider workload](docs/overview.jpg)
+![ParcelLane dashboard with weekly pickup requests and rider workload](docs/overview.jpg)
 
 ## Run locally
 

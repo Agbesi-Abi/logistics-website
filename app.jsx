@@ -135,7 +135,7 @@ function App() {
           <i>
             <Box />
           </i>
-          SwiftDrop
+          ParcelLane
         </strong>
         <nav>
           {[LayoutDashboard, Truck, Bike].map((Icon, i) => (

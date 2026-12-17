@@ -1,5 +1,5 @@
 {
-  "name": "swiftdrop",
+  "name": "parcellane",
   "private": true,
   "scripts": {
     "build": "esbuild app.jsx --bundle --minify --outfile=public/app.js --loader:.woff2=dataurl",

@@ -14,7 +14,7 @@ function create(
 ) {
   let id;
   do {
-    id = "SD-" + randomUUID().slice(0, 8).toUpperCase();
+    id = "PL-" + randomUUID().slice(0, 8).toUpperCase();
   } while (db.prepare("SELECT id FROM jobs WHERE id=?").get(id));
   const job = {
     id,
