@@ -1,0 +1,425 @@
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2");
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f5f9;
+  color: #18213b;
+  font:
+    14px Manrope,
+    sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 0;
+  background: none;
+  color: inherit;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+header,
+h2,
+i,
+strong,
+.tools,
+.tools label,
+p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  padding: 0;
+  font-weight: 650;
+}
+button:hover {
+  color: #d44519;
+}
+svg {
+  width: 19px;
+  height: 19px;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #101a33;
+  color: white;
+  width: 218px;
+  padding: 32px 18px;
+}
+strong {
+  font-size: 23px;
+  letter-spacing: -1px;
+  padding-left: 8px;
+  margin-bottom: 54px;
+}
+i {
+  background: #fff1ea;
+  color: #da4b16;
+  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  font-style: normal;
+  font-weight: 800;
+}
+strong i,
+.cta {
+  background: #f95222;
+  color: white;
+}
+nav button {
+  width: 100%;
+  padding: 15px;
+  color: #c2cbe0;
+  margin-bottom: 7px;
+  border-radius: 10px;
+  gap: 14px;
+}
+nav .on,
+nav button:hover {
+  background: #2a3651;
+  color: white;
+}
+nav .on svg {
+  color: #ff8057;
+}
+footer {
+  position: absolute;
+  bottom: 30px;
+  left: 32px;
+  color: #bec8df;
+  line-height: 2;
+}
+footer b {
+  color: white;
+}
+main {
+  margin-left: 218px;
+  padding: 34px 3.3%;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+small {
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #68728c;
+  font-size: 10px;
+}
+h1 {
+  margin: 3px 0 0;
+  font-size: 32px;
+  letter-spacing: -1.4px;
+}
+.cta {
+  padding: 14px 19px;
+  border-radius: 11px;
+  justify-content: center;
+}
+.cta:hover {
+  background: #cc3913;
+  color: white;
+}
+section,
+.split {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 18px;
+}
+article,
+dialog {
+  background: white;
+  padding: 22px;
+  border-radius: 17px;
+  border: 1px solid #e5e9f1;
+  box-shadow: 0 3px 6px #18213b03;
+  min-width: 0;
+}
+section article {
+  color: #57637d;
+  font-weight: 650;
+  font-size: 13px;
+}
+section i {
+  float: right;
+}
+article:nth-child(2) i,
+.rider:nth-child(3) i {
+  background: #eaf1ff;
+  color: #3869cc;
+}
+article:nth-child(3) i,
+.rider:nth-child(4) i,
+.s3 {
+  background: #def7ef;
+  color: #107357;
+}
+article:nth-child(4) i,
+.rider:nth-child(5) i {
+  background: #f2edff;
+  color: #7855c6;
+}
+section b {
+  display: block;
+  color: #172139;
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin-top: 9px;
+}
+.split {
+  grid-template-columns: 1.6fr 1fr;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  margin: 0 0 14px;
+  justify-content: space-between;
+}
+h2 span,
+.rider span,
+p span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #67728b;
+  letter-spacing: 0;
+  font-weight: 550;
+}
+.rider {
+  width: 100%;
+  padding: 6px 0;
+}
+.rider i {
+  border-radius: 50%;
+  font-size: 12px;
+}
+.rider svg,
+.row svg {
+  color: #9ba5b6;
+}
+.chart {
+  height: 184px;
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 40px,
+    #eef0f5 40px 41px
+  );
+  color: #68718a;
+  font-size: 12px;
+}
+.chart > div {
+  text-align: center;
+  width: 9%;
+}
+.chart div div {
+  background: #ffbba3;
+  border-radius: 7px 7px 2px 2px;
+  margin: 8px 0 10px;
+}
+.chart div:last-child div {
+  background: #fa5422;
+}
+.tools label,
+select,
+form input {
+  border: 1px solid #dde2ec;
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+.tools label {
+  flex: 1;
+}
+.tools input {
+  width: 100%;
+}
+.tools {
+  margin-bottom: 14px;
+}
+.row {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  grid-template-columns: 1.1fr 1.65fr 1.2fr 1fr 0.75fr 20px;
+  text-align: left;
+  border-top: 1px solid #eef0f5;
+  padding: 14px 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.labels {
+  background: #f7f8fb;
+  color: #64708a;
+  font-size: 12px;
+}
+.row:hover:not(.labels) {
+  background: #fafbfc;
+}
+em {
+  font-style: normal;
+  width: fit-content;
+  border-radius: 24px;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.s0 {
+  background: #fff3d6;
+  color: #996513;
+}
+.s1 {
+  background: #efeaff;
+  color: #634bb5;
+}
+.s2 {
+  background: #e5efff;
+  color: #285db4;
+}
+h2 button {
+  font-size: 13px;
+  color: #d44820;
+}
+dialog {
+  width: min(440px, 95%);
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #0e162f90;
+  backdrop-filter: blur(3px);
+}
+form label,
+form {
+  display: grid;
+  gap: 9px;
+}
+form {
+  gap: 14px;
+}
+form > * {
+  min-width: 0;
+}
+p {
+  color: #69718a;
+  margin: 7px 0;
+}
+.done {
+  color: #147458;
+}
+[role="alert"] {
+  color: #ba4023;
+}
+@media (max-width: 1100px) {
+  aside {
+    position: static;
+    width: auto;
+    padding: 16px;
+  }
+  strong {
+    margin: 0;
+  }
+  nav {
+    display: flex;
+  }
+  nav button {
+    margin: 10px 0 0;
+    justify-content: center;
+  }
+  footer {
+    bottom: auto;
+    top: 23px;
+    right: 16px;
+    left: auto;
+    font-size: 12px;
+  }
+  footer b,
+  footer br {
+    display: none;
+  }
+  main {
+    margin: auto;
+  }
+}
+@media (max-width: 800px) {
+  section {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .labels,
+  .row svg {
+    display: none;
+  }
+  .row span:nth-child(2) {
+    grid-column: span 2;
+    grid-row: 2;
+  }
+  .row em {
+    grid-area: 1/2;
+    justify-self: end;
+  }
+  .row span:nth-child(5) {
+    text-align: right;
+  }
+  article {
+    padding: 16px;
+  }
+  section,
+  .split {
+    gap: 10px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 12px 3px;
+    gap: 4px;
+  }
+  main {
+    padding: 20px 3%;
+  }
+  section i {
+    float: none;
+    margin-bottom: 8px;
+  }
+  section b {
+    font-size: 21px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .cta {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .tools label {
+    min-width: 140px;
+  }
+  small {
+    font-size: 9px;
+  }
+  .rider {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+}
