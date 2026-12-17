@@ -1,8 +1,10 @@
+import { once } from "node:events";
 import test from "node:test";
 import assert from "node:assert/strict";
 process.env.PORT = "0";
 process.env.DB_FILE = ":memory:";
 const { server } = await import("./server.mjs");
+if (!server.listening) await once(server, "listening");
 test("Dispatch, prevent duplicates and retain history", async (t) => {
   t.after(() => server.close());
   const base = "http://127.0.0.1:" + server.address().port + "/jobs";
